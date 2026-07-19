@@ -1,5 +1,6 @@
 package net.burlibu.mccourse.block.entity.custom;
 
+import net.burlibu.mccourse.block.custom.CrystallizerBlock;
 import net.burlibu.mccourse.block.entity.ModBlockEntities;
 import net.burlibu.mccourse.item.ModItems;
 import net.burlibu.mccourse.screen.custom.CrystallizerMenu;
@@ -128,6 +129,7 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
     public void tick(Level level, BlockPos pPos, BlockState pState) {
         if(hasRecipe() && isOutputSlotEmptyOrReceivable()) {
             increaseCraftingProgress();
+            level.setBlockAndUpdate(pPos, pState.setValue(CrystallizerBlock.LIT, true));
             setChanged(level, pPos, pState);
 
             if (hasCraftingFinished()) {
@@ -137,6 +139,7 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
 
         } else {
             resetProgress();
+            level.setBlockAndUpdate(pPos, pState.setValue(CrystallizerBlock.LIT, false));
         }
     }
 

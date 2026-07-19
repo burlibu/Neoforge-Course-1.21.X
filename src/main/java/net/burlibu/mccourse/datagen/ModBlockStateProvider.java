@@ -62,10 +62,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         leavesBlock(ModBlocks.COLORED_LEAVES);
         //& old crystallizer
         //horizontalBlock(ModBlocks.CRYSTALLIZER.get(), mcLoc("block/blast_furnace_side"), modLoc("block/crystallizer_front"), mcLoc("block/blast_furnace_top"));
-        horizontalBlock(ModBlocks.CRYSTALLIZER.get(), models().orientable("mccourse:crystallizer",
-                mcLoc("block/blast_furnace_side"),
-                modLoc("block/crystallizer_front"),
-                mcLoc("block/blast_furnace_top")));
+
+        /* Questo codice dopo l' aggiunta del LIT nel blocco non serve più perchè verrà dirattamente messo tutto nei json*/
+//        horizontalBlock(ModBlocks.CRYSTALLIZER.get(), models().orientable("mccourse:crystallizer",
+//                mcLoc("block/blast_furnace_side"),
+//                modLoc("block/crystallizer_front"),
+//                mcLoc("block/blast_furnace_top")));
         blockItem(ModBlocks.CRYSTALLIZER);
 
         logBlock(((RotatedPillarBlock) ModBlocks.EBONY_LOG.get()));
