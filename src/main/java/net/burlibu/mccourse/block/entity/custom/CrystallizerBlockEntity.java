@@ -21,6 +21,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 import javax.annotation.Nullable;
@@ -58,6 +60,8 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
                     default -> 0;
                 };
             }
+
+            /* FACING */
 
             @Override
             public void set(int pIndex, int pValue) {
