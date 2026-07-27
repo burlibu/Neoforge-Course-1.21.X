@@ -4,6 +4,7 @@ import net.burlibu.mccourse.block.ModBlocks;
 import net.burlibu.mccourse.block.entity.renderer.PedestalBlockEntityRenderer;
 import net.burlibu.mccourse.component.ModDataComponentTypes;
 import net.burlibu.mccourse.effect.ModEffects;
+import net.burlibu.mccourse.recipe.ModRecipes;
 import net.burlibu.mccourse.screen.ModMenuTypes;
 import net.burlibu.mccourse.screen.custom.CrystallizerScreen;
 import net.burlibu.mccourse.screen.custom.PedestalScreen;
@@ -85,11 +86,15 @@ public class MCCourseMod {
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this); //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
+        ModRecipes.register(modEventBus);
+
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
